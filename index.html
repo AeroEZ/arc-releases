@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' data: blob: https://*.giphy.com https://*.klipy.com; media-src blob: mediastream: https://*.giphy.com https://*.klipy.com; font-src 'self'; worker-src 'self' blob:; frame-src https://www.youtube-nocookie.com; manifest-src 'self'; connect-src 'self' blob: https: wss:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="arc-server" content="">
+<meta name="theme-color" content="#000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<title>Arc</title>
+<style>
+  :root { color-scheme: dark; font: 17px/1.45 -apple-system, system-ui, 'Segoe UI', sans-serif; -webkit-text-size-adjust: 100%; background: #000; color: #f3f3f5; }
+  body { margin: 0; min-height: 100dvh; box-sizing: border-box; display: grid; align-content: safe center; justify-items: center; gap: 1.75rem; padding: max(1.5rem, env(safe-area-inset-top)) 1rem max(5rem, env(safe-area-inset-bottom)); background: #000 url(night.webp) 22% bottom / auto 100% no-repeat fixed; }
+  .logo { display: flex; align-items: center; gap: .8rem; margin: 0; padding: .1rem .7rem; background: radial-gradient(closest-side, #000 60%, transparent); color: #f3f3f5; font-size: 2.1rem; font-weight: 700; }
+  .logo svg { width: 2.6rem; fill: #fff; }
+  main { width: min(25rem, 100%); box-sizing: border-box; padding: 1.6rem 1.4rem; background: #08080a; border: 1px solid #34343b; border-radius: 1.25rem; }
+  form, .part { display: grid; gap: 1.1rem; }
+  [hidden] { display: none !important; }
+  h1 { margin: 0; font-size: 1.45rem; letter-spacing: -.02em; }
+  p { margin: 0; color: #b6b6bf; }
+  label { display: grid; gap: .4rem; font-weight: 600; font-size: .95rem; }
+  label small { font-weight: 400; font-size: .85rem; color: #b6b6bf; }
+  input { font: inherit; font-size: 1rem; font-weight: 400; width: 100%; box-sizing: border-box; min-height: 3rem; padding: 0 .9rem; color: #f3f3f5; background: #111114; border: 1px solid #34343b; border-radius: .75rem; }
+  input:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+  .button { display: grid; place-items: center; text-decoration: none; }
+  button, .button { font: inherit; font-weight: 600; min-height: 3.1rem; border: 0; border-radius: .85rem; background: #fff; color: #000; }
+  :is(button, .button):focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  button:disabled { background: #28282e; color: #b6b6bf; }
+  button.quiet { background: #1a1a1f; color: #f3f3f5; }
+  #first { padding: .8rem .9rem; border-radius: .75rem; background: #1a1a1f; color: #d6d6dc; }
+  #first b { display: block; color: #f3f3f5; }
+  :is(#wrong, #miss):empty { display: none; }
+  #wrong, #miss { padding: .7rem .9rem; border-radius: .75rem; background: #2a0d0c; color: #ff8f88; }
+</style>
+<p class="logo"><svg viewBox="140 112 724 724" aria-hidden="true"><path d="M314.80 764.40L293.45 751.55L274.27 735.64L256.54 717.94L240.32 698.72L225.66 678.15L212.66 656.38L201.40 633.57L191.94 609.85L184.34 585.39L178.66 560.33L174.94 534.83L173.21 509.04L173.49 483.13L175.77 457.24L180.07 431.54L186.34 406.19L194.58 381.33L204.74 357.13L216.75 333.72L230.56 311.25L246.10 289.87L263.27 269.70L281.98 250.87L302.13 233.49L323.59 217.68L346.25 203.53L369.98 191.14L394.64 180.58L420.08 171.93L446.17 165.24L472.74 160.56L499.64 157.93L526.71 157.36L553.79 158.88L580.73 162.47L607.37 168.12L633.53 175.81L659.08 185.49L683.85 197.12L707.70 210.64L730.49 225.97L752.07 243.03L772.31 261.71L791.10 281.93L808.31 303.55L823.85 326.47L837.60 350.55L849.49 375.64A46 46 0 0 1 764.19 410.11L764.19 410.11L756.19 390.91L746.74 372.35L735.87 354.52L723.65 337.53L710.15 321.48L695.43 306.48L679.58 292.61L662.69 279.96L644.84 268.61L626.14 258.63L606.69 250.08L586.60 243.01L565.98 237.49L544.96 233.53L523.65 231.18L502.17 230.46L480.65 231.37L459.20 233.92L437.97 238.10L417.06 243.90L396.60 251.29L376.72 260.22L357.52 270.67L339.12 282.58L321.63 295.88L305.16 310.51L289.81 326.38L275.66 343.42L262.81 361.53L251.33 380.61L241.30 400.56L232.78 421.28L225.83 442.64L220.50 464.53L216.81 486.82L214.81 509.41L214.51 532.15L215.92 554.93L219.04 577.62L223.85 600.09L230.35 622.24L238.49 643.92L248.24 665.05L259.54 685.51L272.32 705.22L286.49 724.14L301.90 742.29L317.64 760.77Z"/><path d="M696.98 579.33L695.44 587.36L692.93 595.09L689.97 602.68L686.63 610.13L682.92 617.43L678.88 624.56L674.52 631.53L669.85 638.31L664.88 644.90L659.63 651.28L654.09 657.44L648.29 663.37L642.24 669.06L635.94 674.50L629.41 679.68L622.66 684.59L615.70 689.23L608.54 693.57L601.20 697.62L593.69 701.37L586.01 704.81L578.19 707.93L570.24 710.73L562.16 713.20L553.99 715.34L545.72 717.14L537.37 718.60L528.96 719.72L520.50 720.49L512.00 720.92L503.48 720.99L494.96 720.72L486.45 720.09L477.96 719.11L469.51 717.79L461.11 716.11L452.78 714.09L444.52 711.73L436.37 709.03L428.32 706.00L420.39 702.63L412.60 698.93L404.97 694.92L397.49 690.59L390.19 685.96L383.08 681.03L376.17 675.80L369.48 670.29A17 17 0 0 1 392.23 645.02L392.23 645.02L397.61 649.95L403.19 654.66L408.97 659.15L414.93 663.40L421.06 667.41L427.36 671.18L433.82 674.69L440.42 677.95L447.15 680.93L454.01 683.65L460.98 686.09L468.06 688.24L475.22 690.11L482.47 691.70L489.78 692.99L497.14 693.98L504.56 694.68L512.00 695.08L519.46 695.18L526.94 694.98L534.41 694.48L541.86 693.67L549.28 692.56L556.67 691.16L564.00 689.45L571.27 687.45L578.47 685.16L585.58 682.57L592.59 679.70L599.49 676.54L606.27 673.11L612.92 669.40L619.43 665.43L625.79 661.19L631.98 656.69L638.01 651.94L643.85 646.95L649.51 641.73L654.96 636.28L660.22 630.61L665.27 624.72L670.10 618.64L674.71 612.36L679.11 605.91L683.30 599.28L687.30 592.50L691.16 585.60L695.38 578.75Z" opacity=".62"/><circle cx="512" cy="512" r="66"/></svg><span>Arc</span></p>
+<main>
+  <div class="part" id="busy" role="status"><p id="doing">Opening…</p></div>
+  <div class="part" id="join" hidden>
+    <h1>Join a server in Arc</h1>
+    <p id="how"></p>
+    <a class="button" id="there" hidden>Open Arc</a>
+    <button id="copy" hidden>Copy the link</button>
+    <button class="quiet" id="here"></button>
+  </div>
+  <form id="in" hidden>
+    <h1 id="title">Sign in</h1>
+    <p id="first" hidden><b>Put Arc on your Home Screen first.</b> Tap Share, then “Add to Home Screen”, and open it there. Notifications only work from there.</p>
+    <label id="where"><span id="what">Arc Server</span>
+      <input id="server" placeholder="ARCS…" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+      <small id="which">Paste any Arc invite. A used one works too.</small>
+    </label>
+    <label>Username
+      <input id="name" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="21">
+      <small class="new">You sign in with it, and friends find you by it.</small>
+    </label>
+    <label>Password
+      <input id="password" type="password" autocomplete="current-password">
+      <small class="new">Don’t reuse a password from another site.</small>
+    </label>
+    <p id="wrong" role="alert"></p>
+    <button id="go">Sign in</button>
+    <button type="button" class="quiet" id="swap">Register an account</button>
+  </form>
+  <form id="code" hidden>
+    <h1>Type your code</h1>
+    <label>Six digits from the app on your phone
+      <input id="digits" autocomplete="one-time-code" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="16">
+      <small>A spare code works too. If you have neither, ask Arc’s admin.</small>
+    </label>
+    <p id="miss" role="alert"></p>
+    <button id="on">Continue</button>
+    <button type="button" class="quiet" id="back">Cancel</button>
+  </form>
+  <div class="part" id="wait" hidden>
+    <h1>Waiting for approval</h1>
+    <p>This account hasn’t been used on this phone before. Approve it in Arc on your PC, under Admin, or in the Arc Server window.</p>
+    <p role="status">Continues by itself.</p>
+    <button class="quiet" id="cancel">Cancel</button>
+  </div>
+  <div class="part" id="stop" hidden>
+    <p id="why" role="alert"></p>
+    <button id="again">Try again</button>
+    <button class="quiet" id="leave">Sign out</button>
+  </div>
+</main>
+<script type="module" src="2c6d995884/door.js"></script>
+</html>
